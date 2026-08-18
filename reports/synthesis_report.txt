@@ -1,0 +1,354 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Running command `read_verilog -sv rtl/axi_lite_slave.sv; hierarchy -top axi_lite_slave; proc; opt; memory; opt; check; stat' --
+
+1. Executing Verilog-2005 frontend: rtl/axi_lite_slave.sv
+Parsing SystemVerilog input from `rtl/axi_lite_slave.sv' to AST representation.
+Generating RTLIL representation for module `\axi_lite_slave'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \axi_lite_slave
+
+2.2. Analyzing design hierarchy..
+Top module:  \axi_lite_slave
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $proc$rtl/axi_lite_slave.sv:70$7 in module axi_lite_slave.
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \resetn in `\axi_lite_slave.$proc$rtl/axi_lite_slave.sv:70$7'.
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~15 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\axi_lite_slave.$proc$rtl/axi_lite_slave.sv:70$7'.
+     1/16: $0\data_reg[31:0] [31:24]
+     2/16: $0\data_reg[31:0] [23:16]
+     3/16: $0\data_reg[31:0] [15:8]
+     4/16: $0\data_reg[31:0] [7:0]
+     5/16: $0\control_reg[31:0] [23:16]
+     6/16: $0\control_reg[31:0] [15:8]
+     7/16: $0\control_reg[31:0] [7:0]
+     8/16: $0\awaddr_reg[31:0]
+     9/16: $0\control_reg[31:0] [31:24]
+    10/16: $0\status_reg[31:0]
+    11/16: $0\awaddr_valid[0:0]
+    12/16: $0\s_axi_rvalid[0:0]
+    13/16: $0\s_axi_rresp[1:0]
+    14/16: $0\s_axi_rdata[31:0]
+    15/16: $0\s_axi_bvalid[0:0]
+    16/16: $0\s_axi_bresp[1:0]
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\axi_lite_slave.\s_axi_bresp' using process `\axi_lite_slave.$proc$rtl/axi_lite_slave.sv:70$7'.
+  created $adff cell `$procdff$96' with positive edge clock and negative level reset.
+Creating register for signal `\axi_lite_slave.\s_axi_bvalid' using process `\axi_lite_slave.$proc$rtl/axi_lite_slave.sv:70$7'.
+  created $adff cell `$procdff$97' with positive edge clock and negative level reset.
+Creating register for signal `\axi_lite_slave.\s_axi_rdata' using process `\axi_lite_slave.$proc$rtl/axi_lite_slave.sv:70$7'.
+  created $adff cell `$procdff$98' with positive edge clock and negative level reset.
+Creating register for signal `\axi_lite_slave.\s_axi_rresp' using process `\axi_lite_slave.$proc$rtl/axi_lite_slave.sv:70$7'.
+  created $adff cell `$procdff$99' with positive edge clock and negative level reset.
+Creating register for signal `\axi_lite_slave.\s_axi_rvalid' using process `\axi_lite_slave.$proc$rtl/axi_lite_slave.sv:70$7'.
+  created $adff cell `$procdff$100' with positive edge clock and negative level reset.
+Creating register for signal `\axi_lite_slave.\control_reg' using process `\axi_lite_slave.$proc$rtl/axi_lite_slave.sv:70$7'.
+  created $adff cell `$procdff$101' with positive edge clock and negative level reset.
+Creating register for signal `\axi_lite_slave.\status_reg' using process `\axi_lite_slave.$proc$rtl/axi_lite_slave.sv:70$7'.
+  created $adff cell `$procdff$102' with positive edge clock and negative level reset.
+Creating register for signal `\axi_lite_slave.\data_reg' using process `\axi_lite_slave.$proc$rtl/axi_lite_slave.sv:70$7'.
+  created $adff cell `$procdff$103' with positive edge clock and negative level reset.
+Creating register for signal `\axi_lite_slave.\awaddr_reg' using process `\axi_lite_slave.$proc$rtl/axi_lite_slave.sv:70$7'.
+  created $adff cell `$procdff$104' with positive edge clock and negative level reset.
+Creating register for signal `\axi_lite_slave.\awaddr_valid' using process `\axi_lite_slave.$proc$rtl/axi_lite_slave.sv:70$7'.
+  created $adff cell `$procdff$105' with positive edge clock and negative level reset.
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 15 empty switches in `\axi_lite_slave.$proc$rtl/axi_lite_slave.sv:70$7'.
+Removing empty process `axi_lite_slave.$proc$rtl/axi_lite_slave.sv:70$7'.
+Cleaned up 15 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi_lite_slave.
+<suppressed ~6 debug messages>
+
+4. Executing OPT pass (performing simple optimizations).
+
+4.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi_lite_slave.
+
+4.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axi_lite_slave'.
+<suppressed ~30 debug messages>
+Removed a total of 10 cells.
+
+4.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \axi_lite_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~15 debug messages>
+
+4.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \axi_lite_slave.
+    New ctrl vector for $pmux cell $procmux$77: $auto$opt_reduce.cc:134:opt_pmux$107
+  Optimizing cells in module \axi_lite_slave.
+Performed a total of 1 changes.
+
+4.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axi_lite_slave'.
+Removed a total of 0 cells.
+
+4.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$96 ($adff) from module axi_lite_slave (D = 2'00, Q = \s_axi_bresp).
+Adding EN signal on $procdff$97 ($adff) from module axi_lite_slave (D = $procmux$92_Y, Q = \s_axi_bvalid).
+Adding EN signal on $procdff$98 ($adff) from module axi_lite_slave (D = $procmux$84_Y, Q = \s_axi_rdata).
+Adding EN signal on $procdff$99 ($adff) from module axi_lite_slave (D = $procmux$77_Y, Q = \s_axi_rresp).
+Adding EN signal on $procdff$100 ($adff) from module axi_lite_slave (D = $procmux$74_Y, Q = \s_axi_rvalid).
+Adding EN signal on $procdff$101 ($adff) from module axi_lite_slave (D = \s_axi_wdata [23:16], Q = \control_reg [23:16]).
+Adding EN signal on $procdff$101 ($adff) from module axi_lite_slave (D = \s_axi_wdata [15:8], Q = \control_reg [15:8]).
+Adding EN signal on $procdff$101 ($adff) from module axi_lite_slave (D = \s_axi_wdata [7:0], Q = \control_reg [7:0]).
+Adding EN signal on $procdff$101 ($adff) from module axi_lite_slave (D = \s_axi_wdata [31:24], Q = \control_reg [31:24]).
+Handling D = Q on $procdff$102 ($adff) from module axi_lite_slave (removing D path).
+Adding EN signal on $procdff$103 ($adff) from module axi_lite_slave (D = \s_axi_wdata [31:24], Q = \data_reg [31:24]).
+Adding EN signal on $procdff$103 ($adff) from module axi_lite_slave (D = \s_axi_wdata [23:16], Q = \data_reg [23:16]).
+Adding EN signal on $procdff$103 ($adff) from module axi_lite_slave (D = \s_axi_wdata [15:8], Q = \data_reg [15:8]).
+Adding EN signal on $procdff$103 ($adff) from module axi_lite_slave (D = \s_axi_wdata [7:0], Q = \data_reg [7:0]).
+Adding EN signal on $procdff$104 ($adff) from module axi_lite_slave (D = \s_axi_awaddr, Q = \awaddr_reg).
+Adding EN signal on $procdff$105 ($adff) from module axi_lite_slave (D = $procmux$70_Y, Q = \awaddr_valid).
+Setting constant 0-bit at position 0 on $procdff$102 ($dlatch) from module axi_lite_slave.
+Setting constant 0-bit at position 1 on $procdff$102 ($dlatch) from module axi_lite_slave.
+Setting constant 0-bit at position 2 on $procdff$102 ($dlatch) from module axi_lite_slave.
+Setting constant 0-bit at position 3 on $procdff$102 ($dlatch) from module axi_lite_slave.
+Setting constant 0-bit at position 4 on $procdff$102 ($dlatch) from module axi_lite_slave.
+Setting constant 0-bit at position 5 on $procdff$102 ($dlatch) from module axi_lite_slave.
+Setting constant 0-bit at position 6 on $procdff$102 ($dlatch) from module axi_lite_slave.
+Setting constant 0-bit at position 7 on $procdff$102 ($dlatch) from module axi_lite_slave.
+Setting constant 0-bit at position 8 on $procdff$102 ($dlatch) from module axi_lite_slave.
+Setting constant 0-bit at position 9 on $procdff$102 ($dlatch) from module axi_lite_slave.
+Setting constant 0-bit at position 10 on $procdff$102 ($dlatch) from module axi_lite_slave.
+Setting constant 0-bit at position 11 on $procdff$102 ($dlatch) from module axi_lite_slave.
+Setting constant 0-bit at position 12 on $procdff$102 ($dlatch) from module axi_lite_slave.
+Setting constant 0-bit at position 13 on $procdff$102 ($dlatch) from module axi_lite_slave.
+Setting constant 0-bit at position 14 on $procdff$102 ($dlatch) from module axi_lite_slave.
+Setting constant 0-bit at position 15 on $procdff$102 ($dlatch) from module axi_lite_slave.
+Setting constant 0-bit at position 16 on $procdff$102 ($dlatch) from module axi_lite_slave.
+Setting constant 0-bit at position 17 on $procdff$102 ($dlatch) from module axi_lite_slave.
+Setting constant 0-bit at position 18 on $procdff$102 ($dlatch) from module axi_lite_slave.
+Setting constant 0-bit at position 19 on $procdff$102 ($dlatch) from module axi_lite_slave.
+Setting constant 0-bit at position 20 on $procdff$102 ($dlatch) from module axi_lite_slave.
+Setting constant 0-bit at position 21 on $procdff$102 ($dlatch) from module axi_lite_slave.
+Setting constant 0-bit at position 22 on $procdff$102 ($dlatch) from module axi_lite_slave.
+Setting constant 0-bit at position 23 on $procdff$102 ($dlatch) from module axi_lite_slave.
+Setting constant 0-bit at position 24 on $procdff$102 ($dlatch) from module axi_lite_slave.
+Setting constant 0-bit at position 25 on $procdff$102 ($dlatch) from module axi_lite_slave.
+Setting constant 0-bit at position 26 on $procdff$102 ($dlatch) from module axi_lite_slave.
+Setting constant 0-bit at position 27 on $procdff$102 ($dlatch) from module axi_lite_slave.
+Setting constant 0-bit at position 28 on $procdff$102 ($dlatch) from module axi_lite_slave.
+Setting constant 0-bit at position 29 on $procdff$102 ($dlatch) from module axi_lite_slave.
+Setting constant 0-bit at position 30 on $procdff$102 ($dlatch) from module axi_lite_slave.
+Setting constant 0-bit at position 31 on $procdff$102 ($dlatch) from module axi_lite_slave.
+Setting constant 0-bit at position 0 on $auto$ff.cc:266:slice$108 ($adffe) from module axi_lite_slave.
+Setting constant 0-bit at position 1 on $auto$ff.cc:266:slice$108 ($adffe) from module axi_lite_slave.
+
+4.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axi_lite_slave..
+Removed 29 unused cells and 78 unused wires.
+<suppressed ~30 debug messages>
+
+4.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi_lite_slave.
+<suppressed ~3 debug messages>
+
+4.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \axi_lite_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~5 debug messages>
+
+4.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \axi_lite_slave.
+    New ctrl vector for $pmux cell $procmux$84: { $procmux$80_CMP $procmux$78_CMP }
+  Optimizing cells in module \axi_lite_slave.
+Performed a total of 1 changes.
+
+4.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axi_lite_slave'.
+Removed a total of 0 cells.
+
+4.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axi_lite_slave..
+
+4.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi_lite_slave.
+
+4.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \axi_lite_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~5 debug messages>
+
+4.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \axi_lite_slave.
+Performed a total of 0 changes.
+
+4.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axi_lite_slave'.
+Removed a total of 0 cells.
+
+4.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axi_lite_slave..
+
+4.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi_lite_slave.
+
+4.23. Finished OPT passes. (There is nothing left to do.)
+
+5. Executing MEMORY pass.
+
+5.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+5.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+5.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+5.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+5.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+5.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axi_lite_slave..
+
+5.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+5.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+5.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axi_lite_slave..
+
+5.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+5.11. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+6. Executing OPT pass (performing simple optimizations).
+
+6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi_lite_slave.
+
+6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axi_lite_slave'.
+Removed a total of 0 cells.
+
+6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \axi_lite_slave..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~5 debug messages>
+
+6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \axi_lite_slave.
+Performed a total of 0 changes.
+
+6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\axi_lite_slave'.
+Removed a total of 0 cells.
+
+6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \axi_lite_slave..
+
+6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module axi_lite_slave.
+
+6.9. Finished OPT passes. (There is nothing left to do.)
+
+7. Executing CHECK pass (checking for obvious problems).
+Checking module axi_lite_slave...
+Found and reported 0 problems.
+
+8. Printing statistics.
+
+=== axi_lite_slave ===
+
+   Number of wires:                 56
+   Number of wire bits:            341
+   Number of public wires:          24
+   Number of public wire bits:     277
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 49
+     $adffe                         14
+     $eq                             3
+     $logic_and                      7
+     $logic_not                      5
+     $mux                            7
+     $pmux                           1
+     $reduce_and                     8
+     $reduce_bool                    3
+     $reduce_or                      1
+
+End of script. Logfile hash: 0b7d243231, CPU: user 0.05s system 0.00s, MEM: 10.71 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 28% 7x opt_expr (0 sec), 16% 6x opt_clean (0 sec), ...

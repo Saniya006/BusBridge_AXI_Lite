@@ -1,0 +1,31 @@
+===== BUSBRIDGE AXI-LITE FINAL VERIFICATION =====
+
+FUNCTIONAL SIMULATION
+CONTROL register:
+Write 0x00000003 -> Read 0x00000003 : PASS
+
+DATA register:
+Write 0x12345678 -> Read 0x12345678 : PASS
+
+STATUS register:
+Reset value = 0x00000000 : PASS
+
+Invalid address:
+Address = 0x00000010
+RRESP = 0x2 (SLVERR) : PASS
+
+SYNTHESIS
+Wires       : 56
+Wire bits   : 341
+Cells       : 49
+Processes   : 0
+Memories    : 0
+
+VERIFICATION
+Functional simulation : PASS
+Waveform generation   : PASS
+Netlist check         : PASS
+Synthesis             : PASS
+Schematic generation  : PASS
+
+OVERALL RESULT: BUSBRIDGE AXI-LITE SLAVE VERIFIED SUCCESSFULLY

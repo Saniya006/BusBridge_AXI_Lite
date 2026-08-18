@@ -1,0 +1,68 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Running command `read_verilog synth/axi_lite_slave_synth.v; hierarchy -top axi_lite_slave; check; stat' --
+
+1. Executing Verilog-2005 frontend: synth/axi_lite_slave_synth.v
+Parsing Verilog input from `synth/axi_lite_slave_synth.v' to AST representation.
+Warning: Encountered `parallel_case' comment! Such legacy hot comments are supported by Yosys, but are not part of any formal language specification. Using the Verilog `parallel_case' attribute or the SystemVerilog `unique' or `priority' keywords is recommended!
+Generating RTLIL representation for module `\axi_lite_slave'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \axi_lite_slave
+
+2.2. Analyzing design hierarchy..
+Top module:  \axi_lite_slave
+Removed 0 unused modules.
+
+3. Executing CHECK pass (checking for obvious problems).
+Checking module axi_lite_slave...
+Found and reported 0 problems.
+
+4. Printing statistics.
+
+=== axi_lite_slave ===
+
+   Number of wires:                127
+   Number of wire bits:            815
+   Number of public wires:          60
+   Number of public wire bits:     471
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:             15
+   Number of cells:                 48
+     $eq                             3
+     $logic_and                      7
+     $logic_not                     19
+     $mux                            7
+     $reduce_and                     8
+     $reduce_or                      4
+
+Warnings: 1 unique messages, 1 total
+End of script. Logfile hash: 558da58dbf, CPU: user 0.01s system 0.01s, MEM: 9.71 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 71% 2x read_verilog (0 sec), 25% 1x check (0 sec), ...
